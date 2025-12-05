@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alchemy — Where Verified Materials Become Meaningful Objects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Gold - Alchemy brand */
+            --gold: #B8860B;
+            --gold-light: #D4AF37;
+            --gold-bright: #E5C158;
+            --gold-dark: #8B6914;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --gold-dim: rgba(184, 134, 11, 0.15);
+            
+            /* Ecosystem colors */
+            --stria-blue: #1E3A5F;
+            --stria-blue-light: #3D5A80;
+            --emerald: #2E5A4C;
+            --emerald-light: #4A7C6B;
+            --burgundy: #722F37;
+            --burgundy-light: #8B3A44;
+            
+            /* Neutrals */
+            --champagne: #F7E7CE;
+            --cream: #FDF5E6;
+            --noir: #0A0A0A;
+            --velvet: #121212;
+            --smoke: #1E1E1E;
+            --slate: #2A2A2A;
+            --text-muted: #9A8F80;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--noir); color: var(--cream); line-height: 1.7; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.02; pointer-events: none; z-index: 1000; }
+        
+        .header { background: linear-gradient(180deg, rgba(10, 10, 10, 0.98) 0%, rgba(18, 18, 18, 0.95) 100%); backdrop-filter: blur(20px); padding: 1rem 2rem; position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--gold-dark); }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+        .logo-section { display: flex; align-items: center; gap: 0.75rem; }
+        .logo { width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 100%); border-radius: 8px; box-shadow: 0 0 20px var(--gold-glow); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--noir); font-size: 1rem; }
+        .branding h1 { font-family: 'Cormorant Garamond', serif; color: var(--cream); font-size: 1.5rem; font-weight: 400; letter-spacing: 0.1em; }
+        .branding .subtitle { color: var(--gold-light); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; }
+        .nav { display: flex; gap: 0.25rem; }
+        .nav-btn { padding: 0.5rem 1rem; border: none; border-radius: 6px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.3s; }
+        .nav-btn:hover { color: var(--cream); background: rgba(255,255,255,0.05); }
+        .nav-btn.active { background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%); color: var(--noir); box-shadow: 0 0 20px var(--gold-glow); }
+        
+        .hero { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10rem 2rem 6rem; position: relative; background: linear-gradient(180deg, var(--noir) 0%, var(--gold-dark) 50%, var(--noir) 100%); }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, var(--gold-glow) 0%, transparent 60%); }
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 200px; background: linear-gradient(to top, var(--noir) 0%, transparent 100%); }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; }
+        .hero-badge { display: inline-block; padding: 0.4rem 1rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--gold); border-radius: 20px; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.5rem; }
+        .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 300; color: var(--cream); margin-bottom: 1.5rem; line-height: 1.1; letter-spacing: 0.05em; }
+        .hero-title .gold { color: var(--gold-light); }
+        .hero-subtitle { font-size: 1.25rem; color: var(--champagne); max-width: 700px; margin: 0 auto 1rem; font-weight: 300; line-height: 1.8; }
+        .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; color: var(--gold-light); margin-bottom: 2.5rem; }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { padding: 0.875rem 2rem; background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%); border: none; border-radius: 6px; color: var(--noir); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px var(--gold-glow); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 30px var(--gold-glow); }
+        .btn-secondary { padding: 0.875rem 2rem; background: transparent; border: 1px solid var(--gold-dark); border-radius: 6px; color: var(--gold-light); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+        .btn-secondary:hover { background: rgba(212, 175, 55, 0.1); border-color: var(--gold-light); }
+        
+        .section { padding: 5rem 2rem; position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-label { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.75rem; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 300; color: var(--cream); margin-bottom: 0.75rem; }
+        .section-subtitle { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1rem; }
+        
+        /* Philosophy Section */
+        .philosophy-section { background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%); }
+        .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .philosophy-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cream); margin-bottom: 1.5rem; }
+        .philosophy-content p { font-size: 1rem; color: var(--champagne); line-height: 1.8; margin-bottom: 1rem; }
+        .philosophy-content strong { color: var(--gold-light); }
+        .philosophy-quote { background: linear-gradient(135deg, var(--velvet) 0%, var(--gold-dark) 100%); border-left: 4px solid var(--gold); padding: 1.5rem; border-radius: 0 8px 8px 0; margin-top: 1.5rem; }
+        .philosophy-quote p { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--gold-light); margin: 0; }
+        
+        /* Transformation visual */
+        .transform-visual { display: flex; flex-direction: column; gap: 1rem; }
+        .transform-stage { display: flex; align-items: center; gap: 1.5rem; padding: 1.25rem 1.5rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border-radius: 12px; border: 1px solid var(--slate); transition: all 0.3s ease; }
+        .transform-stage:hover { border-color: var(--gold-dark); box-shadow: 0 0 20px var(--gold-dim); }
+        .transform-stage.highlight { border-color: var(--gold); background: linear-gradient(135deg, var(--velvet) 0%, var(--gold-dark) 100%); box-shadow: 0 0 30px var(--gold-glow); }
+        .transform-icon { width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .transform-icon.material { background: var(--emerald); }
+        .transform-icon.alchemy { background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 100%); }
+        .transform-icon.object { background: var(--burgundy); }
+        .transform-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); margin-bottom: 0.25rem; }
+        .transform-text p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+        .transform-arrow { text-align: center; color: var(--gold-light); font-size: 1.5rem; padding-left: 1.5rem; }
+        
+        /* What Alchemy Does */
+        .capabilities-section { background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 50%, var(--gold-dark) 80%, var(--noir) 100%); position: relative; }
+        .capabilities-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center bottom, var(--gold-glow) 0%, transparent 60%); opacity: 0.4; }
+        .capabilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; position: relative; }
+        .capability-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--slate); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .capability-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .capability-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--gold-glow); }
+        .capability-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .capability-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--cream); margin-bottom: 0.75rem; }
+        .capability-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+        
+        /* Who Uses Alchemy */
+        .users-section { background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%); }
+        .users-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .user-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--slate); border-radius: 16px; padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden; cursor: pointer; }
+        .user-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .user-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--gold-glow); }
+        .user-card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .user-icon { font-size: 2.5rem; }
+        .user-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); }
+        .user-subtitle { font-size: 0.8rem; color: var(--gold-light); }
+        .user-features { list-style: none; }
+        .user-features li { padding: 0.5rem 0; font-size: 0.9rem; color: var(--champagne); display: flex; align-items: flex-start; gap: 0.75rem; }
+        .user-features li::before { content: '✓'; color: var(--gold-light); font-weight: 600; }
+        
+        /* Partners */
+        .partners-section { background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 100%); }
+        .partners-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .partner-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--gold-dark) 100%); border: 1px solid var(--gold-dark); border-radius: 12px; padding: 1.5rem; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .partner-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%); pointer-events: none; }
+        .partner-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--gold-glow); }
+        .partner-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+        .partner-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .partner-desc { font-size: 0.75rem; color: var(--champagne); opacity: 0.8; line-height: 1.5; }
+        
+        /* Onboarding */
+        .onboard-section { background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%); }
+        .onboard-paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        .onboard-path { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 2px solid var(--slate); border-radius: 16px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .onboard-path::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .onboard-path:hover, .onboard-path.active { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--gold-glow); }
+        .onboard-path.active { background: linear-gradient(135deg, var(--velvet) 0%, var(--gold-dark) 100%); }
+        .onboard-path-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .onboard-path-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .onboard-path-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+        
+        .onboard-form-container { display: none; max-width: 700px; margin: 0 auto; }
+        .onboard-form-container.active { display: block; }
+        .form-card { background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--gold-dark); border-radius: 16px; padding: 2.5rem; position: relative; overflow: hidden; }
+        .form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top right, rgba(255,255,255,0.03) 0%, transparent 60%); pointer-events: none; }
+        .form-header { text-align: center; margin-bottom: 2rem; }
+        .form-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; color: var(--cream); margin-bottom: 0.5rem; }
+        .form-header p { font-size: 0.9rem; color: var(--text-muted); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-size: 0.85rem; color: var(--cream); margin-bottom: 0.5rem; font-weight: 500; }
+        .form-label .required { color: var(--gold-light); }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 0.875rem 1rem; background: var(--noir); border: 1px solid var(--slate); border-radius: 8px; color: var(--cream); font-size: 0.95rem; font-family: 'Montserrat', sans-serif; transition: all 0.3s ease; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 20px var(--gold-glow); }
+        .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+        .form-textarea { min-height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .checkbox-group { display: flex; flex-direction: column; gap: 0.75rem; }
+        .checkbox-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 1rem; background: rgba(0,0,0,0.2); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+        .checkbox-item:hover { background: var(--gold-dim); }
+        .checkbox-item input { margin-top: 0.2rem; accent-color: var(--gold-light); }
+        .checkbox-label { flex: 1; }
+        .checkbox-label strong { display: block; font-size: 0.9rem; color: var(--cream); margin-bottom: 0.15rem; }
+        .checkbox-label span { font-size: 0.75rem; color: var(--text-muted); }
+        
+        /* MineralTrace check */
+        .mt-check { background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald) 100%); border: 1px solid var(--emerald-light); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .mt-check-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .mt-check-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--cream); }
+        .mt-check-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); }
+        .mt-options { display: flex; gap: 1rem; }
+        .mt-option { flex: 1; padding: 0.75rem 1rem; background: rgba(0,0,0,0.3); border: 1px solid var(--slate); border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s ease; font-size: 0.85rem; color: var(--cream); }
+        .mt-option:hover { border-color: var(--emerald-light); }
+        .mt-option.selected { border-color: var(--emerald-light); background: var(--emerald); }
+        .mt-redirect { display: none; margin-top: 1rem; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 8px; }
+        .mt-redirect.show { display: block; }
+        .mt-redirect p { font-size: 0.85rem; color: var(--champagne); margin-bottom: 0.75rem; }
+        .mt-redirect a { display: inline-block; padding: 0.5rem 1rem; background: var(--emerald); color: var(--cream); text-decoration: none; border-radius: 6px; font-size: 0.85rem; transition: all 0.2s ease; }
+        .mt-redirect a:hover { background: var(--emerald-light); }
+        
+        .form-nav { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--slate); }
+        .form-nav-next { padding: 0.75rem 2rem; background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%); border: none; border-radius: 6px; color: var(--noir); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 0 20px var(--gold-glow); }
+        .form-nav-next:hover { transform: translateY(-2px); box-shadow: 0 5px 30px var(--gold-glow); }
+        .form-success { display: none; text-align: center; padding: 3rem 2rem; }
+        .form-success.show { display: block; }
+        .form-success-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+        .form-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--cream); margin-bottom: 1rem; }
+        .form-success p { font-size: 1rem; color: var(--champagne); margin-bottom: 0.5rem; }
+        .form-success .next-steps { margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; text-align: left; }
+        .form-success .next-steps h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--gold-light); margin-bottom: 1rem; }
+        .form-success .next-steps ul { list-style: none; }
+        .form-success .next-steps li { padding: 0.5rem 0; font-size: 0.9rem; color: var(--cream); display: flex; align-items: center; gap: 0.75rem; }
+        .form-success .next-steps li::before { content: '→'; color: var(--gold-light); }
+        
+        /* Ecosystem */
+        .ecosystem-section { background: var(--noir); padding: 4rem 2rem; text-align: center; }
+        .ecosystem-badge { display: inline-flex; align-items: center; gap: 1rem; padding: 1rem 2rem; background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%); border: 1px solid var(--gold-dark); border-radius: 8px; margin-bottom: 1.5rem; }
+        .ecosystem-badge-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--noir); font-size: 0.8rem; }
+        .ecosystem-badge-text { font-size: 0.8rem; color: var(--text-muted); }
+        .ecosystem-badge-text strong { color: var(--gold-light); }
+        .ecosystem-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); font-style: italic; max-width: 700px; margin: 0 auto 2rem; }
+        .ecosystem-link { color: var(--gold-light); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .ecosystem-link:hover { color: var(--cream); }
+        
+        .footer { background: var(--noir); padding: 3rem 2rem; text-align: center; border-top: 1px solid var(--gold-dark); position: relative; }
+        .footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+        .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem; letter-spacing: 0.1em; }
+        .footer-tagline { font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 1.5rem; }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .footer-link { font-size: 0.75rem; color: var(--gold-light); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.3s; }
+        .footer-link:hover { color: var(--cream); }
+        .footer-bottom { font-size: 0.7rem; color: var(--text-muted); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        @media (max-width: 1000px) { .philosophy-grid { grid-template-columns: 1fr; } .users-grid { grid-template-columns: 1fr; } .capabilities-grid { grid-template-columns: repeat(2, 1fr); } .partners-grid { grid-template-columns: repeat(2, 1fr); } .onboard-paths { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .header-content { flex-direction: column; gap: 1rem; } .nav { flex-wrap: wrap; justify-content: center; } .capabilities-grid { grid-template-columns: 1fr; } .partners-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } .mt-options { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">A</div>
+                <div class="branding">
+                    <h1>ALCHEMY</h1>
+                    <p class="subtitle">Transformation Layer</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" onclick="showTab('overview')">Overview</button>
+                <button class="nav-btn" onclick="showTab('capabilities')">Capabilities</button>
+                <button class="nav-btn" onclick="showTab('partners')">Partners</button>
+                <button class="nav-btn" onclick="showTab('onboard')" style="background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%); color: var(--noir);">Get Started</button>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Element United Ecosystem</span>
+            <h1 class="hero-title"><span class="gold">ALCHEMY</span></h1>
+            <p class="hero-subtitle">Where verified materials become meaningful objects.</p>
+            <p class="hero-tagline">"Transformation is the product."</p>
+            <div class="hero-cta">
+                <button class="btn-primary" onclick="showTab('onboard')">Transform With Us</button>
+                <button class="btn-secondary" onclick="showTab('capabilities')">See How It Works</button>
+            </div>
+        </div>
+    </section>
+    
+    <div id="overview-tab" class="tab-content active">
+        <section class="section philosophy-section">
+            <div class="container">
+                <div class="philosophy-grid">
+                    <div class="philosophy-content">
+                        <h3>The Transformation Layer</h3>
+                        <p>Alchemy is where <strong>certified materials become finished pieces</strong>. Where gold bars become wedding rings. Where rough stones become heirlooms.</p>
+                        <p>Every transformation maintains full provenance. The story doesn't end when materials change hands — it <strong>deepens</strong> as makers add their craft.</p>
+                        <p>Alchemy connects MineralTrace-sourced materials with master artisans, manufacturers, and brands. The result: finished goods with unbroken chain of custody.</p>
+                        <div class="philosophy-quote">
+                            <p>"We don't sell jewelry. We document transformation."</p>
+                        </div>
+                    </div>
+                    <div class="transform-visual">
+                        <div class="transform-stage">
+                            <div class="transform-icon material">M</div>
+                            <div class="transform-text">
+                                <h4>Verified Material</h4>
+                                <p>MineralTrace-sourced, STRIA-certified</p>
+                            </div>
+                        </div>
+                        <div class="transform-arrow">↓</div>
+                        <div class="transform-stage highlight">
+                            <div class="transform-icon alchemy">A</div>
+                            <div class="transform-text">
+                                <h4>Alchemy Transformation</h4>
+                                <p>Artisan craft, manufacturing, design</p>
+                            </div>
+                        </div>
+                        <div class="transform-arrow">↓</div>
+                        <div class="transform-stage">
+                            <div class="transform-icon object">N</div>
+                            <div class="transform-text">
+                                <h4>Meaningful Object</h4>
+                                <p>Full provenance, ready for NextHeir</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section users-section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Built For</p>
+                    <h2 class="section-title">Who Uses Alchemy</h2>
+                </div>
+                <div class="users-grid">
+                    <div class="user-card" onclick="showTab('onboard')">
+                        <div class="user-card-header">
+                            <span class="user-icon">🔨</span>
+                            <div>
+                                <h3 class="user-title">Makers</h3>
+                                <p class="user-subtitle">Artisans, Manufacturers, Studios</p>
+                            </div>
+                        </div>
+                        <ul class="user-features">
+                            <li>Source verified materials</li>
+                            <li>Document your transformations</li>
+                            <li>Provenance follows your work</li>
+                            <li>Access premium markets</li>
+                            <li>Build reputation on-chain</li>
+                        </ul>
+                    </div>
+                    <div class="user-card" onclick="showTab('onboard')">
+                        <div class="user-card-header">
+                            <span class="user-icon">👑</span>
+                            <div>
+                                <h3 class="user-title">Brands</h3>
+                                <p class="user-subtitle">Jewelry Houses, Luxury Labels</p>
+                            </div>
+                        </div>
+                        <ul class="user-features">
+                            <li>Commission verified pieces</li>
+                            <li>Full supply chain transparency</li>
+                            <li>Meet ESG commitments</li>
+                            <li>Differentiate with provenance</li>
+                            <li>Consumer-facing stories</li>
+                        </ul>
+                    </div>
+                    <div class="user-card" onclick="showTab('onboard')">
+                        <div class="user-card-header">
+                            <span class="user-icon">💎</span>
+                            <div>
+                                <h3 class="user-title">Consumers</h3>
+                                <p class="user-subtitle">Custom Commissions, TwoFifty</p>
+                            </div>
+                        </div>
+                        <ul class="user-features">
+                            <li>Commission custom pieces</li>
+                            <li>Know exactly where materials come from</li>
+                            <li>Choose your artisan</li>
+                            <li>Receive with full provenance</li>
+                            <li>Ready for NextHeir legacy</li>
+                        </ul>
+                    </div>
+                    <div class="user-card" onclick="showTab('onboard')">
+                        <div class="user-card-header">
+                            <span class="user-icon">🏭</span>
+                            <div>
+                                <h3 class="user-title">Refiners</h3>
+                                <p class="user-subtitle">Processing, Refining, Cutting</p>
+                            </div>
+                        </div>
+                        <ul class="user-features">
+                            <li>Document processing steps</li>
+                            <li>Maintain chain of custody</li>
+                            <li>Add value with transparency</li>
+                            <li>Connect to downstream makers</li>
+                            <li>Premium for verified process</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn-primary" onclick="showTab('onboard')" style="font-size: 1rem; padding: 1rem 3rem;">Start Transforming →</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="ecosystem-section">
+            <div class="container">
+                <div class="ecosystem-badge">
+                    <div class="ecosystem-badge-icon">EU</div>
+                    <div class="ecosystem-badge-text">Part of the <strong>Element United</strong> ecosystem</div>
+                </div>
+                <p class="ecosystem-tagline">"STRIA verifies. CORE tokenizes. MineralTrace connects. Alchemy transforms. NextHeir preserves."</p>
+                <a href="#" class="ecosystem-link">Explore the full ecosystem →</a>
+            </div>
+        </section>
+    </div>
+    
+    <div id="capabilities-tab" class="tab-content">
+        <section class="section capabilities-section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">What Alchemy Does</p>
+                    <h2 class="section-title">Transformation Capabilities</h2>
+                    <p class="section-subtitle">Every step documented. Every transformation verified.</p>
+                </div>
+                <div class="capabilities-grid">
+                    <div class="capability-card">
+                        <div class="capability-icon">🔗</div>
+                        <h4 class="capability-title">Provenance Continuity</h4>
+                        <p class="capability-desc">Material provenance flows through transformation. The finished piece carries the full story.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="capability-icon">📸</div>
+                        <h4 class="capability-title">Process Documentation</h4>
+                        <p class="capability-desc">Photo, video, and data capture at each stage. The making becomes part of the record.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="capability-icon">🔨</div>
+                        <h4 class="capability-title">Artisan Registry</h4>
+                        <p class="capability-desc">Verified makers with on-chain reputation. Find the right craftsperson for any project.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="capability-icon">📋</div>
+                        <h4 class="capability-title">Commission Management</h4>
+                        <p class="capability-desc">From brief to finished piece. Project tracking with provenance at every step.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="capability-icon">✅</div>
+                        <h4 class="capability-title">Quality Verification</h4>
+                        <p class="capability-desc">Third-party quality checks. Certification for finished goods. Assay integration.</p>
+                    </div>
+                    <div class="capability-card">
+                        <div class="capability-icon">🏷️</div>
+                        <h4 class="capability-title">Certificate Generation</h4>
+                        <p class="capability-desc">Consumer-facing provenance certificates. QR-linked full history. NextHeir-ready.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn-primary" onclick="showTab('onboard')" style="font-size: 1rem; padding: 1rem 3rem;">Get Started →</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <div id="partners-tab" class="tab-content">
+        <section class="section partners-section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Alchemy Network</p>
+                    <h2 class="section-title">Partner Network</h2>
+                    <p class="section-subtitle">Who transforms through Alchemy</p>
+                </div>
+                <div class="partners-grid">
+                    <div class="partner-card">
+                        <div class="partner-emoji">🔨</div>
+                        <h4 class="partner-name">Master Artisans</h4>
+                        <p class="partner-desc">Independent jewelers with verified craft.</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-emoji">🏭</div>
+                        <h4 class="partner-name">Manufacturers</h4>
+                        <p class="partner-desc">Production facilities with chain of custody.</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-emoji">💎</div>
+                        <h4 class="partner-name">Gem Cutters</h4>
+                        <p class="partner-desc">Lapidary artists transforming rough stones.</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-emoji">👑</div>
+                        <h4 class="partner-name">Luxury Brands</h4>
+                        <p class="partner-desc">Houses commissioning verified collections.</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-emoji">🎨</div>
+                        <h4 class="partner-name">Design Studios</h4>
+                        <p class="partner-desc">Creators bringing concepts to reality.</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-emoji">🔬</div>
+                        <h4 class="partner-name">Assay Offices</h4>
+                        <p class="partner-desc">Quality verification and hallmarking.</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-emoji">📦</div>
+                        <h4 class="partner-name">Refiners</h4>
+                        <p class="partner-desc">Processing with documented chain.</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-emoji">🎓</div>
+                        <h4 class="partner-name">Trade Schools</h4>
+                        <p class="partner-desc">Training the next generation of makers.</p>
+                    </div>
+                    <div class="partner-card">
+                        <div class="partner-emoji">🤝</div>
+                        <h4 class="partner-name">White Label</h4>
+                        <p class="partner-desc">Alchemy infrastructure under your brand.</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn-primary" onclick="showTab('onboard')" style="font-size: 1rem; padding: 1rem 3rem;">Join the Network →</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <div id="onboard-tab" class="tab-content">
+        <section class="section onboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Get Started</p>
+                    <h2 class="section-title">How Will You Use Alchemy?</h2>
+                    <p class="section-subtitle">Select your path</p>
+                </div>
+                
+                <div class="onboard-paths">
+                    <div class="onboard-path" onclick="selectPath('maker')">
+                        <div class="onboard-path-icon">🔨</div>
+                        <h3 class="onboard-path-title">Maker</h3>
+                        <p class="onboard-path-desc">Transform verified materials. Document your craft.</p>
+                    </div>
+                    <div class="onboard-path" onclick="selectPath('brand')">
+                        <div class="onboard-path-icon">👑</div>
+                        <h3 class="onboard-path-title">Brand</h3>
+                        <p class="onboard-path-desc">Commission verified pieces. Full transparency.</p>
+                    </div>
+                    <div class="onboard-path" onclick="selectPath('consumer')">
+                        <div class="onboard-path-icon">💎</div>
+                        <h3 class="onboard-path-title">Consumer</h3>
+                        <p class="onboard-path-desc">Custom commission. Know your piece's story.</p>
+                    </div>
+                </div>
+                
+                <!-- Maker Form -->
+                <div id="maker-form" class="onboard-form-container">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h3>Maker Registration</h3>
+                            <p>Join the Alchemy artisan network</p>
+                        </div>
+                        
+                        <div class="mt-check">
+                            <div class="mt-check-header">
+                                <div class="mt-check-icon">M</div>
+                                <div class="mt-check-title">MineralTrace Account</div>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--champagne); margin-bottom: 1rem;">Alchemy makers source materials through MineralTrace. Do you have an account?</p>
+                            <div class="mt-options">
+                                <div class="mt-option" onclick="selectMT('yes', this)">Yes, registered</div>
+                                <div class="mt-option" onclick="selectMT('pending', this)">In progress</div>
+                                <div class="mt-option" onclick="selectMT('no', this)">Not yet</div>
+                            </div>
+                            <div id="mt-redirect" class="mt-redirect">
+                                <p>No problem. Register as a MineralTrace buyer first to source verified materials:</p>
+                                <a href="mineraltrace.html">Register on MineralTrace →</a>
+                            </div>
+                        </div>
+                        
+                        <div id="maker-continue" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Business / Studio Name <span class="required">*</span></label>
+                                    <input type="text" class="form-input" placeholder="Your studio or business">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Location <span class="required">*</span></label>
+                                    <input type="text" class="form-input" placeholder="City, Country">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">What do you create? <span class="required">*</span></label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Fine Jewelry</strong><span>Rings, necklaces, bracelets, earrings</span></div></label>
+                                    <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Custom Commissions</strong><span>Bespoke pieces for individuals</span></div></label>
+                                    <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Production Manufacturing</strong><span>Volume production for brands</span></div></label>
+                                    <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Gem Cutting / Lapidary</strong><span>Stone cutting and polishing</span></div></label>
+                                    <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Refining / Processing</strong><span>Metal refining, alloy creation</span></div></label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Years of Experience</label>
+                                <select class="form-select">
+                                    <option value="">Select...</option>
+                                    <option value="1-3">1-3 years</option>
+                                    <option value="3-10">3-10 years</option>
+                                    <option value="10-20">10-20 years</option>
+                                    <option value="20+">20+ years</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Contact Name <span class="required">*</span></label>
+                                    <input type="text" class="form-input" placeholder="Full name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email <span class="required">*</span></label>
+                                    <input type="email" class="form-input" placeholder="you@studio.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Portfolio / Website</label>
+                                <input type="url" class="form-input" placeholder="https://...">
+                            </div>
+                            
+                            <div class="form-nav">
+                                <div></div>
+                                <button class="form-nav-next" onclick="submitForm('maker')">Register as Maker →</button>
+                            </div>
+                        </div>
+                        
+                        <div id="maker-success" class="form-success">
+                            <div class="form-success-icon">🔨</div>
+                            <h3>Registration Received</h3>
+                            <p>Welcome to the Alchemy maker network.</p>
+                            <div class="next-steps">
+                                <h4>What Happens Next</h4>
+                                <ul>
+                                    <li>Portfolio review by our team</li>
+                                    <li>MineralTrace connection verification</li>
+                                    <li>Onboarding call and platform access</li>
+                                    <li>Profile creation and first project</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Brand Form -->
+                <div id="brand-form" class="onboard-form-container">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h3>Brand Registration</h3>
+                            <p>Commission verified pieces through Alchemy</p>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Brand Name <span class="required">*</span></label>
+                                <input type="text" class="form-input" placeholder="Your brand">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Website</label>
+                                <input type="url" class="form-input" placeholder="https://...">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Brand Type <span class="required">*</span></label>
+                            <select class="form-select">
+                                <option value="">Select type...</option>
+                                <option value="jewelry">Jewelry Brand</option>
+                                <option value="luxury">Luxury Goods</option>
+                                <option value="fashion">Fashion House</option>
+                                <option value="retailer">Retailer</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">What are you looking for? <span class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Collection Production</strong><span>Manufacturing for seasonal collections</span></div></label>
+                                <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Custom Commissions</strong><span>One-off or limited pieces</span></div></label>
+                                <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Artisan Partnerships</strong><span>Ongoing maker relationships</span></div></label>
+                                <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Material Sourcing</strong><span>Verified materials for in-house production</span></div></label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Annual Production Volume</label>
+                            <select class="form-select">
+                                <option value="">Select range...</option>
+                                <option value="<100">Under 100 pieces</option>
+                                <option value="100-500">100-500 pieces</option>
+                                <option value="500-2000">500-2,000 pieces</option>
+                                <option value="2000+">2,000+ pieces</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Contact Name <span class="required">*</span></label>
+                                <input type="text" class="form-input" placeholder="Full name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" class="form-input" placeholder="you@brand.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-nav">
+                            <div></div>
+                            <button class="form-nav-next" onclick="submitForm('brand')">Register as Brand →</button>
+                        </div>
+                        
+                        <div id="brand-success" class="form-success">
+                            <div class="form-success-icon">👑</div>
+                            <h3>Registration Received</h3>
+                            <p>Welcome to Alchemy.</p>
+                            <div class="next-steps">
+                                <h4>What Happens Next</h4>
+                                <ul>
+                                    <li>Brand verification (1-2 days)</li>
+                                    <li>Discovery call to understand your needs</li>
+                                    <li>Maker matching and introductions</li>
+                                    <li>First commission kickoff</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Consumer Form -->
+                <div id="consumer-form" class="onboard-form-container">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h3>Custom Commission</h3>
+                            <p>Create something meaningful with full provenance</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">What would you like to create? <span class="required">*</span></label>
+                            <select class="form-select">
+                                <option value="">Select type...</option>
+                                <option value="engagement">Engagement Ring</option>
+                                <option value="wedding">Wedding Bands</option>
+                                <option value="necklace">Necklace / Pendant</option>
+                                <option value="earrings">Earrings</option>
+                                <option value="bracelet">Bracelet</option>
+                                <option value="other">Other / Not Sure</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">What matters most to you? <span class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Ethical Sourcing</strong><span>Know exactly where materials come from</span></div></label>
+                                <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Artisan Craft</strong><span>Handmade by a skilled maker</span></div></label>
+                                <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Unique Design</strong><span>Something truly one-of-a-kind</span></div></label>
+                                <label class="checkbox-item"><input type="checkbox"><div class="checkbox-label"><strong>Family Legacy</strong><span>A piece to pass down generations</span></div></label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Budget Range</label>
+                            <select class="form-select">
+                                <option value="">Select range...</option>
+                                <option value="<2500">Under $2,500</option>
+                                <option value="2500-5000">$2,500 - $5,000</option>
+                                <option value="5000-10000">$5,000 - $10,000</option>
+                                <option value="10000-25000">$10,000 - $25,000</option>
+                                <option value="25000+">$25,000+</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Tell us about your vision</label>
+                            <textarea class="form-textarea" placeholder="What's the story? Is this for a special occasion? Any design ideas?"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Your Name <span class="required">*</span></label>
+                                <input type="text" class="form-input" placeholder="Full name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" class="form-input" placeholder="you@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-nav">
+                            <div></div>
+                            <button class="form-nav-next" onclick="submitForm('consumer')">Start My Commission →</button>
+                        </div>
+                        
+                        <div id="consumer-success" class="form-success">
+                            <div class="form-success-icon">💎</div>
+                            <h3>Commission Request Received</h3>
+                            <p>We're excited to help create something meaningful.</p>
+                            <div class="next-steps">
+                                <h4>What Happens Next</h4>
+                                <ul>
+                                    <li>Design consultation call (within 48 hours)</li>
+                                    <li>Artisan matching based on your vision</li>
+                                    <li>Material sourcing with full provenance</li>
+                                    <li>Creation documentation at every step</li>
+                                    <li>Delivery with complete story certificate</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">ALCHEMY</div>
+            <p class="footer-tagline">Transformation is the product.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Element United</a>
+                <a href="#" class="footer-link">STRIA</a>
+                <a href="#" class="footer-link">CORE</a>
+                <a href="#" class="footer-link">MineralTrace</a>
+                <a href="#" class="footer-link">NextHeir</a>
+            </div>
+            <p class="footer-bottom">© 2025 Element United. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tab + '-tab').classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.trim() === 'Get Started' && tab !== 'onboard') {
+                    btn.style.background = 'linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%)';
+                    btn.style.color = 'var(--noir)';
+                }
+            });
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function selectPath(path) {
+            document.querySelectorAll('.onboard-path').forEach(p => p.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.querySelectorAll('.onboard-form-container').forEach(f => f.classList.remove('active'));
+            document.getElementById(path + '-form').classList.add('active');
+            setTimeout(() => {
+                document.getElementById(path + '-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+        
+        function selectMT(status, element) {
+            document.querySelectorAll('.mt-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            const redirect = document.getElementById('mt-redirect');
+            const continueSection = document.getElementById('maker-continue');
+            if (status === 'no') {
+                redirect.classList.add('show');
+                continueSection.style.display = 'none';
+            } else {
+                redirect.classList.remove('show');
+                continueSection.style.display = 'block';
+            }
+        }
+        
+        function submitForm(form) {
+            document.querySelectorAll('#' + form + '-form .form-header').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('#' + form + '-form .form-group').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('#' + form + '-form .form-row').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('#' + form + '-form .form-nav').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('#' + form + '-form .mt-check').forEach(s => s.style.display = 'none');
+            document.getElementById(form + '-success').classList.add('show');
+            document.getElementById(form + '-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
